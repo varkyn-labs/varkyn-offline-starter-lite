@@ -1,0 +1,30 @@
+name: offline_starter_lite
+description: "Varkyn Offline-First Starter Lite: a local-first Flutter app (Drift + Riverpod)."
+# An app, not a package for pub.dev.
+publish_to: 'none'
+
+# Raise the number after + for every build you upload to a store.
+version: 1.0.0+1
+
+environment:
+  # Same floor as the full kit (Flutter 3.47.0 / Dart 3.13.0).
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0     # state and dependency injection (providers)
+  drift: ^2.35.4               # the local SQLite database
+  drift_flutter: ^0.3.1        # opens the database file on each platform
+  uuid: ^4.6.0                 # row ids made on the device
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.3           # generates lib/core/db/app_database.g.dart
+  build_runner: ^2.17.1
+
+flutter:
+  uses-material-design: true
