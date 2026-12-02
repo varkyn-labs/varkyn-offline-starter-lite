@@ -1,0 +1,12 @@
+# Drift code generation (dart run build_runner build) and schema snapshots (README, "Change a table").
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Dates as ISO-8601 text: keeps milliseconds (whole-second integers by default).
+          store_date_time_values_as_text: true
+          databases:
+            app_database: lib/core/db/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
