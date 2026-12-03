@@ -4,7 +4,8 @@ name: Reviewer agent (agent pull requests)
 # agent/ branches, like the engine's own agent-reviewer.yml. The reviewer code comes from the
 # ENGINE at main, checked out with a Varkyn Bot token that can only read the engine, so a pull
 # request here can never change the checks that review it. This repo is read as data only.
-# Checks for a code repo: a, b, c, d, f and the model pass g, h. The report-only checks (i, j, k)
+# Checks for a code repo: a, b, c, d, f, the model pass g, h, and l (a work item's build PR adds a
+# change entry; operating architecture v3, Phase B). The report-only checks (i, j, k)
 # and the CEO-plan money check (e) are off. It posts ONE comment and adds needs-owner on any
 # failure; it never approves, merges or pushes. PR title and body are untrusted: they reach the
 # script only through environment variables.
@@ -86,4 +87,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
-        run: python3 agents/reviewer/review.py --repo-dir ../product --checks a,b,c,d,f,g,h --base "$BASE_SHA" --head "$HEAD_SHA"
+        run: python3 agents/reviewer/review.py --repo-dir ../product --checks a,b,c,d,f,g,h,l --base "$BASE_SHA" --head "$HEAD_SHA"
