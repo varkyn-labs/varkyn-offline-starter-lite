@@ -3,6 +3,13 @@
 <!-- Generated from changes/ (one file per change, newest first). Don't edit by hand: add an
 entry with `python scripts/changelog.py --what ... --why ...`. -->
 
+### 2026-12-03 11:06 PKT
+- **What changed:** Added .github/workflows/work-item-merged.yml (canonical copy: varkyn-labs/varkyn products/workflows/): when a PR saying 'Work item: varkyn-labs/varkyn#N' is merged here, the Varkyn Bot comments a merge notice on engine issue #N (token: engine repo only, issues write); the engine's stage router confirms the merge through the API before moving the item from review to release
+- **Why:** Owner request 2026-12-03 (operating architecture v3, Phase B, engine PR #142): a work item's build PR merges in this repo, which the engine can't see; without the notice the item stops at review
+- **Files:** `.github/workflows/work-item-merged.yml`
+- **Triggered by:** owner request 2026-12-03; varkyn-labs/varkyn#142
+- **Model used:** claude-code
+
 ### 2026-12-02 15:44 PKT
 - **What changed:** Lite v1.0.0: a standalone offline-only Flutter app built from the Varkyn Offline-First Starter at v1.0.0, with only the local Drift database (the kit's schema version 1, tasks table), the Riverpod feature structure, the theme file and one offline task screen; tests for those (repository, screen, schema against the kit's v1 snapshot); MIT license; README with a Lite vs full kit table; CI (analyze, test, codegen and lockfile checks, debug APK, tracked secrets), changelog check and compile, agent reviewer, Dependabot, CODEOWNERS
 - **Why:** Owner decision 2026-12-02: Lite is offline-only and public under MIT; the sync engine, auth, account deletion, RevenueCat, CSV export, the kit's test suite and ARCHITECTURE.md stay in the private kit
