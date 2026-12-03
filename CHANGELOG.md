@@ -3,6 +3,13 @@
 <!-- Generated from changes/ (one file per change, newest first). Don't edit by hand: add an
 entry with `python scripts/changelog.py --what ... --why ...`. -->
 
+### 2026-12-03 15:37 PKT
+- **What changed:** Reviewer agent (.github/workflows/agent-reviewer.yml) now runs check l too (--checks a,b,c,d,f,g,h,l): a work item's agent PR must carry its stage's handoff, and a Builder PR (agent/build-*, agent/builder-*) whose body names a work item must add a change entry in changes/
+- **Why:** Owner request 2026-12-03, after engine PR varkyn-labs/varkyn#142 (operating architecture v3, Phase B) added check l: without it, a build PR here for a work item was never checked for a change entry
+- **Files:** `.github/workflows/agent-reviewer.yml`
+- **Triggered by:** owner request 2026-12-03; varkyn-labs/varkyn#142
+- **Model used:** claude-code
+
 ### 2026-12-03 11:06 PKT
 - **What changed:** Added .github/workflows/work-item-merged.yml (canonical copy: varkyn-labs/varkyn products/workflows/): when a PR saying 'Work item: varkyn-labs/varkyn#N' is merged here, the Varkyn Bot comments a merge notice on engine issue #N (token: engine repo only, issues write); the engine's stage router confirms the merge through the API before moving the item from review to release
 - **Why:** Owner request 2026-12-03 (operating architecture v3, Phase B, engine PR #142): a work item's build PR merges in this repo, which the engine can't see; without the notice the item stops at review
